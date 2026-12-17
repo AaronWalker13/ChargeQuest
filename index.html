@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ChargeQuest | EV road-trip simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="trips.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="drive.js"></script>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#126148"/><path fill="#cefa99" d="M23 4 9 23h10l-3 13 15-20H21z"/></svg>ChargeQuest</h1>
+  <span>EV road-trip simulator</span>
+  <button id="example">Try low battery</button>
+</header>
+<main>
+  <section class="result" aria-labelledby="title">
+    <div class="scene" aria-hidden="true"><img src="road.png" alt=""><canvas width="1774" height="887"></canvas></div>
+    <button id="motion" aria-label="Pause drive"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div class="reading" aria-live="polite">
+      <h2 id="title">Fastest trip</h2>
+      <div id="time"></div>
+      <p id="summary"></p>
+    </div>
+    <div class="stats">
+      <div>Driving<strong id="driving"></strong></div>
+      <div>Charging<strong id="charging"></strong></div>
+      <div>Charge stops<strong id="count"></strong></div>
+    </div>
+  </section>
+  <section class="settings">
+    <div class="row"><h2>Trip settings</h2><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Reset</button></div>
+    <fieldset><legend>Vehicle</legend><div id="cars"></div></fieldset>
+    <div id="controls"></div>
+  </section>
+  <section class="route">
+    <div class="row"><h2>Charging plan</h2><span id="distance"></span></div>
+    <ol id="timeline"></ol>
+    <p id="note"></p>
+  </section>
+</main>
+<footer>Fictional route and vehicles. This simulator is not a real trip planner.</footer>
+</body>
+</html>
